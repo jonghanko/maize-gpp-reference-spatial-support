@@ -3,6 +3,8 @@ message: "Please cite the version-specific software and data records and the ori
 title: "Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment: code"
 type: software
 version: 2.0.0
+date-released: "2026-12-20"
+doi: 10.5281/zenodo.25439167
 license: MIT
 authors:
   - family-names: Ko
@@ -10,3 +12,11 @@ authors:
     affiliation: "Department of Applied Plant Science, Chonnam National University"
     orcid: "https://orcid.org/0000-0001-7974-3808"
 repository-code: "https://github.com/jonghanko/maize-gpp-reference-spatial-support"
+references:
+  - type: data
+    title: "Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment: data, predictions and results"
+    version: 2.0.0
+    doi: 10.5281/zenodo.25439155
+    authors:
+      - family-names: Ko
+        given-names: Jonghan

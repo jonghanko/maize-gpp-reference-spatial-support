@@ -1,6 +1,6 @@
 # Maize GPP benchmark: footprint weighting and footprint position
 
-Version 2.0.0. Code for the article **"Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment"** by Jonghan Ko (manuscript in preparation). The data record of the same version holds the inputs, stored predictions, scores and tables.
+Version 2.0.0. Code for the article **"Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment"** by Jonghan Ko (manuscript in preparation). The [data record of the same version](https://doi.org/10.5281/zenodo.25439155) holds the inputs, stored predictions, scores and tables. This code is archived at [10.5281/zenodo.25439167](https://doi.org/10.5281/zenodo.25439167).
 
 Versions 1.0.x belong to an earlier and broader analysis of the same benchmark. They remain available and are not replaced: [software 1.0.2](https://doi.org/10.5281/zenodo.23689895), [data 1.0.2](https://doi.org/10.5281/zenodo.23689996), and in this repository the tag [`v1.0.2`](https://github.com/jonghanko/maize-gpp-reference-spatial-support/tree/v1.0.2) and the branch [`v1`](https://github.com/jonghanko/maize-gpp-reference-spatial-support/tree/v1). If an article cites version 1.0.2, use those. Version 2.0.0 does not need them.
 

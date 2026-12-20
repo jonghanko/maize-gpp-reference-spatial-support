@@ -1,5 +1,7 @@
 {
-  "version": "1.0.2",
+  "title": "Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment: code",
+  "upload_type": "software",
+  "version": "2.0.0",
   "creators": [
     {
       "name": "Ko, Jonghan",
@@ -7,30 +9,30 @@
       "orcid": "0000-0001-7974-3808"
     }
   ],
-  "description": "Reproducible processed-data comparisons accompanying \"Training–Test Representation and Reference-Path Sensitivity in a Satellite-Based Maize Gross Primary Production Benchmark\". The principal comparison retains 642 site–date observations (489 distinct calendar dates), four maize site-seasons and two regions. A separate retrospective Mead hindcast retains 437 site–date test observations (291 distinct calendar dates); its 480 later-year training observations reuse the principal population. The package retains 120 original B/C model objects, matched cases, dependent nighttime GPP fitting/scoring paths, unchanged validation roles and declared aggregation. The cross-input analysis is a post-review exposed-domain computational diagnosis. It does not establish independent regional or forecasting validation, physical daily-footprint correction, isolated uStar effects or unique causal attribution. The records include the matching Graphical Abstract in compact PNG, vector PDF and larger PNG renditions with its English caption. It illustrates the principal random-forest pipeline and conditional training contrasts, with no new model fit or scientific result. The software includes the deterministic drawing source; font software is excluded and retains its own rights.",
   "access_right": "open",
+  "license": "mit",
   "language": "eng",
   "keywords": [
     "gross primary production",
     "maize",
     "eddy covariance",
+    "flux footprint",
+    "geolocation uncertainty",
     "MODIS",
-    "AgERA5",
-    "spatial support",
-    "model evaluation",
     "reproducible research"
   ],
-  "title": "Training–Test Representation and Reference-Path Sensitivity in a Satellite-Based Maize Gross Primary Production Benchmark — reproducible software",
-  "upload_type": "software",
-  "license": "mit",
-  "notes": "Supported by Chonnam National University (Grant No. 2026-1417-01) and the Basic Science Research Program through the National Research Foundation of Korea (Grant No. NRF-2021R1A2C2004459). Neither funder was involved in design, data collection, analysis or interpretation, manuscript preparation or the decision to submit. Project-owned source is MIT; documentation/data fixtures and third-party notices retain their file-level scopes. The companion data record supplies processed inputs, original model objects, prediction/score tables and current reference artwork. Source/model bindings and reproduction boundaries are documented in the README. Graphical Abstract content and caption are CC BY4.0; the drawing source is MIT. Embedded font rights remain with the font owner; font software is not redistributed.",
-  "doi": "10.5281/zenodo.23689895",
-  "publication_date": "2026-10-27",
+  "description": "Code for the article \"Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment\" (manuscript in preparation). The analysis compares equal weights, equal weights with a 10% cutoff and footprint-core weights for averaging 500 m MODIS reflectance as input to random-forest GPP models at seven maize site-seasons (1,079 site-days, US-Ne1, US-Ne3 and US-Ro1). Footprints were then moved relative to the MODIS grid by constant shifts of 25 to 100 m or by a new random offset for every 8-day image, and the models were refitted. The scripts repeat all tables from stored scores, rebuild the inputs and refit the models. The data record of the same version is needed. Versions 1.0.x belong to an earlier and broader analysis of the same benchmark and are not needed to use this version.",
+  "notes": "Supported by Chonnam National University (Grant No. 2026-1417-01) and the Basic Science Research Program through the National Research Foundation of Korea (Grant No. NRF-2021R1A2C2004459). The funders had no role in the study.",
   "related_identifiers": [
     {
-      "identifier": "https://doi.org/10.5281/zenodo.23689996",
-      "relation": "requires",
+      "identifier": "10.5281/zenodo.23689996",
+      "relation": "references",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/jonghanko/maize-gpp-reference-spatial-support/tree/v2.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
     }
   ]
 }

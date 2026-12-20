@@ -1,14 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite the version-specific software and data records and the original source datasets."
-title: "Training–Test Representation and Reference-Path Sensitivity in a Satellite-Based Maize Gross Primary Production Benchmark — reproducible software"
+title: "Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment: code"
 type: software
-version: 1.0.2
-doi: 10.5281/zenodo.23689895
-repository-code: "https://github.com/jonghanko/maize-gpp-reference-spatial-support"
-date-released: "2026-10-27"
+version: 2.0.0
 license: MIT
 authors:
   - family-names: Ko
     given-names: Jonghan
     affiliation: "Department of Applied Plant Science, Chonnam National University"
     orcid: "https://orcid.org/0000-0001-7974-3808"
+repository-code: "https://github.com/jonghanko/maize-gpp-reference-spatial-support"

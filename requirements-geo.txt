@@ -1,0 +1,6 @@
+# Python 3.10.16. Separate environment used for the footprint shares (ground_shares.py, scene_shares.py).
+numpy==2.2.6
+pandas==2.3.3
+rasterio==1.4.3
+shapely==2.1.1
+pyproj==3.7.1

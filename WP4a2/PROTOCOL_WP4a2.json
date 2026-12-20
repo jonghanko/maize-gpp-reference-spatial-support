@@ -1,0 +1,32 @@
+{
+  "id": "WP4a2_marginal_cell_ndvi_v1",
+  "written": "2026-12-20",
+  "frozen_before_any_download": true,
+  "author_approval": "Chat, 2026-12-20: download MODIS only, for the nine candidate maize site-seasons. No flux data may be opened.",
+  "site_seasons": {"US-Ne2": [2011, 2013], "US-Tw2": [2012], "US-Bi2": [2017, 2018], "US-Bo1": [2003, 2005], "US-Bo2": [2004, 2006]},
+  "source": "MOD09A1 v061 (Terra) from the Planetary Computer public catalogue, as in the published work. Six bands, May-October composites, small windows around the footprint cells.",
+  "ndvi": "Same functions as the published work (state QA, scale, all five bands finite). Map month = month of composite start. A scene is usable only if every footprint cell passes.",
+  "quantities": {
+    "B": "NDVI of unweighted mean reflectance over all touched cells",
+    "B10": "same, only cells holding at least 10% of the core",
+    "D": "mean of |B - B10| over usable June-September scenes; scenes without a marginal cell count as 0",
+    "signed": "mean of B - B10 (descriptive)",
+    "marginal_minus_main": "NDVI of marginal cells minus B10, scenes with a marginal cell (descriptive)"
+  },
+  "reference_values": "D recomputed from WP2 scenes.csv: US-Ne3-2013 (large GPP error, 0.034) and US-Ne3-2011 (no benefit from weighting, 0.022).",
+  "classes": {
+    "as_large": "D >= D(US-Ne3-2013)",
+    "between": "D between the two reference values",
+    "small": "D <= D(US-Ne3-2011)",
+    "insufficient": "fewer than 8 usable scenes or usable scenes in fewer than 3 of the months June-September"
+  },
+  "decision": {
+    "go": "at least one as_large season at 2 or more locations outside Mead (Twitchell, Bouldin, Bondville)",
+    "stop": "otherwise: no new GPP test on maize; write the short report"
+  },
+  "known_limits": [
+    "The thresholds come from two seasons whose GPP results are known, and the two values are close. D is not shown to predict GPP error.",
+    "go means only that a test is worth its cost, not that the claim is supported."
+  ],
+  "check": "US-Ne2 windows contain a cell also held in the archived US-Ne1 windows; digital numbers must be identical."
+}

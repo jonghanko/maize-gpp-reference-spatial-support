@@ -1,0 +1,28 @@
+{
+  "id": "WP4a_candidate_screen_v1",
+  "frozen_before_computing_any_new_cell_weight": true,
+  "written": "2026-12-20",
+  "author_approval": "Author instruction in chat: candidate survey from local data only, before WP1c and WP3a-b, with no downloads.",
+  "claim_to_test_later": "Averaging MODIS cells that the footprint core only touches with equal weight raises error, when such a cell differs in NDVI from the cells that hold the core.",
+  "sources": "Chu et al. (2021) monthly DAY footprint maps, AmeriFlux site catalogue and summary tables, all already held locally or on WS3. No flux value, MODIS value or model score of a new site is read.",
+  "geometry": "As in the published work: share of the published 80% core falling in each 500 m MODIS sinusoidal cell, by polygon intersection. Check: US-Ne1, US-Ne3 and US-Ro1 must match the archived weights within 1e-6.",
+  "definitions": {
+    "marginal cell": "more than 0 but less than 10% of the core in that month",
+    "marginal share in B": "number of marginal cells / number of touched cells",
+    "season months": "May-October months that have a map",
+    "exposed": "mean marginal share in B over June-September is at least 0.25, with at least 3 of those 4 months mapped",
+    "control": "same map coverage, no marginal cell in June-September"
+  },
+  "crop_evidence": {
+    "confirmed": "catalogue or Chu et al. text names maize for that site and year, or gives an explicit yearly rule",
+    "unconfirmed": "site grows maize in rotation but the year is not stated"
+  },
+  "flux_tier": {"1": "processed FLUXNET listed for the year", "2": "only BASE listed; partitioning would be needed"},
+  "feasibility_rule": {
+    "enough": "at least 6 new exposed maize site-seasons with confirmed crop in tier 1, from at least 3 locations more than 5 km apart",
+    "possible_with_work": "the same numbers are reached only by adding tier 2 or unconfirmed years",
+    "not_enough": "neither"
+  },
+  "exploratory": "Exposure frequency over all mapped site-years, by vegetation class, to see whether a test beyond maize is possible.",
+  "known_limit": "Exposure shows only that the test is geometrically possible. Whether the marginal cell differs in NDVI needs MODIS data that are not held for new sites."
+}

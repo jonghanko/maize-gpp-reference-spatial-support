@@ -1,0 +1,31 @@
+{
+  "id": "WP1d_placebo_v1",
+  "frozen_before_any_WP1d_fit": true,
+  "written": "2026-12-20",
+  "author_approval": "Author instruction in chat: proceed with WP1d, including the B10 baseline.",
+  "already_known": "WP2: most of the C/C - B/B gain comes from giving marginal cells equal weight in B. C/C - B10/B10 = -0.028 (LOSO) and -0.022 (LOYO). No placebo, C10, B5 or MAX result had been computed.",
+  "question": "Is the remaining gain of core weighting larger than what weights of the same size but no footprint information produce?",
+  "arms": {
+    "B": "uniform over all positive cells", "C": "core weights",
+    "B10": "uniform over cells holding >= 10% of the core that month",
+    "C10": "core weights renormalised over cells holding >= 10%",
+    "B5": "as B10 with 5%", "MAX": "only the cell with the largest core weight that month"
+  },
+  "placebos": {
+    "flip_month (99 draws)": "C10 with the two US-Ne1 cell weights swapped or not, at random for each Ne1 year and month. Keeps the exact size of the weighting, removes its direction. Ne3 and Ro1 have one cell in C10 and do not change.",
+    "flip_year (all 16 patterns)": "As above with one swap decision per Ne1 year. Pattern 0000 is C10 itself.",
+    "dirichlet (99 draws)": "Random flat Dirichlet weights on the same positive cells as B and C, one draw per cell and site-season, renormalised over each month's cells."
+  },
+  "random_seed_for_placebos": 20261221,
+  "fitting": "Same arm for training and testing. Random forest, 2000 trees, seeds 1000..1004, LOSO and LOYO, VUT and CUT. All arms use the same seeds.",
+  "validation": "B, C and B10 season RMSEs must equal the stored WP1b/WP2 values for the same seeds within 1e-9.",
+  "statistic": "Equal-site-season mean RMSE, averaged over the five seeds.",
+  "p_values": "One-sided: (1 + number of placebos with RMSE <= the real arm) / (number of placebos + 1).",
+  "decision_rules": {
+    "precise_weighting_supported": "C10 has lower RMSE than B10, and p <= 0.05 for C10 against flip_month, in LOSO and LOYO and in both reference paths.",
+    "better_than_arbitrary": "p <= 0.05 for C against dirichlet in LOSO and LOYO and in both reference paths.",
+    "threshold_robust": "B10 equals every uniform baseline with a threshold from 10% to 30% (weights checked for all months)."
+  },
+  "consequence": "If precise_weighting_supported is false, the paper makes no claim that detailed core weights improve on excluding marginal cells.",
+  "limits": "The flip test can only act through the four US-Ne1 seasons and their effect on training. A p value here describes these seven site-seasons, not other sites."
+}

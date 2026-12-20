@@ -1,0 +1,31 @@
+{
+  "id": "WP1b_loso_v1",
+  "frozen_before_any_WP1b_fit": true,
+  "written": "2026-12-20",
+  "author_approval": "Author instruction in chat: proceed with WP1b using 2000 trees and several seeds.",
+  "prior_knowledge": "WP1a results were known when this was written, including that the principal pipeline gain came almost entirely from US-Ne3 2013. The pooled data are the same seven site-seasons, so this is a robustness analysis, not confirmation on new data.",
+  "data": "Union of the published principal snapshot (642 cases) and the three hindcast test site-seasons (437 cases): 1079 cases, 7 site-seasons, 3 towers. The 480 shared cases are identical in both snapshots. Row order: principal order, then hindcast order.",
+  "designs": {
+    "loso (primary)": "Leave one site-season out: 7 folds, train on the other six.",
+    "loyo (sensitivity)": "Leave one harvest year out: 5 folds. Removes the neighbouring Mead tower in the same year from training (2011 and 2013). Folds for 2010, 2012 and 2015 equal LOSO folds.",
+    "delete-one (composition)": "For each site-season k, delete k from both training and testing and repeat LOSO on the remaining six (42 train/test folds)."
+  },
+  "models": {
+    "rf2000 (primary)": {"n_estimators": 2000, "seeds": "1000..1019", "designs": "all"},
+    "rf200": {"n_estimators": 200, "seeds": "0..99", "designs": "loso", "purpose": "seed criterion (i)"},
+    "hgb, ridge": {"seeds": [42], "designs": "all", "purpose": "secondary; deterministic"},
+    "repro": "rf200 seed 42 on the original principal folds must match WP1a predictions within 1e-9"
+  },
+  "pairing": "B-trained and C-trained forests use the same seed.",
+  "estimand": "Equal-site-season mean RMSE contrasts as in WP1a. Negative pipeline = core weighting helps.",
+  "criteria_per_contrast": {
+    "i_seed": "rf200 LOSO: abs(mean) >= 2 * seed SD",
+    "ii_large_forest": "rf2000 LOSO: same sign as rf200 and abs(mean) >= 2 * seed SE",
+    "iii_bootstrap": "rf2000 LOSO: exact percentile bootstrap over the 7 site-season contrasts (seed means), 95% interval excludes 0",
+    "signal": "i and ii and iii, in both VUT and CUT"
+  },
+  "composition_rule": "The pooled pipeline contrast is called dependent on site-season k if deleting k (refit, rf2000) changes its sign or at least halves its magnitude, in either reference path.",
+  "also_reported_not_criteria": ["number of site-seasons with each sign", "t interval with 6 df", "exact sign-flip p", "bootstrap clustered on the 5 harvest years", "LOYO contrasts", "HGB and Ridge contrasts"],
+  "limits": "Seven site-seasons from two regions are too few for reliable interval coverage; a percentile bootstrap with 7 units tends to be too narrow. The bootstrap conditions on the fitted models. US-Ro1 has B = C, so it contributes zero to the test-input contrasts and the interaction. Gate G1 is judged only after WP1c, WP1d, WP2 and WP3a-b.",
+  "reporting": "All contrasts, designs, models and both reference paths are reported whatever the outcome."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "WP2_mechanism_v1",
+  "frozen_before_running_WP2": true,
+  "written": "2026-12-20",
+  "author_approval": "Author instruction in chat: do WP2 first (why US-Ne3 2013 improves and US-Ne3 2011 worsens).",
+  "already_known": "WP1b season results; the 2013 gain falls mostly in July-August when the model under-predicts; Ne3 uses the same two MODIS cells in both years, the second holding only about 0.2-10% of the footprint core but 50% of the uniform mean B. No cell-level NDVI, 2011 error pattern or refit below had been computed. Explanatory analysis of known data, not confirmation.",
+  "question": "Is the C-B effect at Ne3 explained by better representation of the tower vegetation, or by whether the NDVI shift happens to oppose the model's existing error?",
+  "inputs": "Archived native MOD09A1 windows (read only), archived monthly cell weights, WP1b pooled cohort and stored WP1b rf2000 predictions.",
+  "input_check": "Rebuilt daily B and C must equal the archived NDVI within 1e-9 for all 1079 cases.",
+  "analyses": {
+    "A_cells": "NDVI of the tower cell and the other cell at Ne3, by scene and month, 2011 and 2013.",
+    "B_error_identity": "Exact: change in mean squared error = 2*mean(e_BB*d) + mean(d^2), with e_BB = B/B error and d = p_CC - p_BB, per seed then averaged. Every season and month. d is also split into the test-input part (p_BC - p_BB) and the training part (p_CC - p_BC).",
+    "C_centred_rmse": "RMSE after removing each season's own mean error, B/B vs C/C and B/B vs B/C.",
+    "D_model_free": "Within each Ne3 season: R2 of an ordinary least-squares fit of GPP on NDVI and the seven weather inputs, and the GPP-NDVI correlation, using B, C, the tower cell or the other cell.",
+    "E_mixing_curve": "Ne3 test NDVI rebuilt with weight w = 0, 0.1, ..., 1 on the other cell (reflectance mixing). RMSE against w for B-trained and C-trained rf2000, LOSO and LOYO.",
+    "F_alternative_baseline": "B10 = uniform mean over only the cells holding at least 10% of the core that month. LOSO and LOYO refits. C/C - B10/B10 shows how much of the pipeline effect remains when marginal cells are not given equal weight.",
+    "G_response": "Mean prediction over Ne3 test days as NDVI is set to 0.20-0.95, B-trained and C-trained rf2000 (LOSO); Ridge NDVI coefficient.",
+    "H_shift": "Standardised Wasserstein distance per predictor and energy distance between each test season and its LOSO training data. No p values because days are autocorrelated."
+  },
+  "models": "rf2000, seeds 1000..1019, as in WP1b. Ridge alpha 10 for G.",
+  "decision_rules": {
+    "representation_supported": "In both Ne3 seasons and both reference paths, C has lower centred RMSE than B (B/C vs B/B) and higher model-free R2 than B.",
+    "bias_cancellation_supported": "The sign of the season effect follows the cross term 2*mean(e_BB*d) in both Ne3 seasons, and representation is not supported in both.",
+    "mixed": "Anything else; reported as unresolved.",
+    "marginal_cell_dependence": "The Ne3-2013 pipeline contrast C/C - B10/B10 is at most half the size of C/C - B/B."
+  },
+  "limits": "Two Ne3 seasons cannot establish a general mechanism. What grows in the second cell is not identified here (needs Landsat/HLS and CDL, WP3c)."
+}

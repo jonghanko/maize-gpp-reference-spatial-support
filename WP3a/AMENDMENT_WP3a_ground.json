@@ -1,0 +1,8 @@
+{
+  "id": "WP3a_position_v1_amendment_ground",
+  "written": "2026-12-20, AFTER the first run (run01) had been analysed; both claims were position-sensitive there",
+  "reason": "run01 moved the map by 50/100 m in the sinusoidal grid plane. That plane is sheared at these sites (about 1.1), so 50 m became 36-83 m on the ground, depending on direction.",
+  "change": "Shifts are now 50 and 100 m on the ground (east, north). The 40 random draws reuse the same random numbers, now read as ground metres. Directions are east, north-east, north, and so on.",
+  "added": "common_25: 8 directions at 25 m, description only, not part of the verdict",
+  "unchanged": "arms, folds, seeds, claim rules, verdict rule and analysis script. run01 is kept and reported."
+}

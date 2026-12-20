@@ -1,0 +1,19 @@
+{
+  "id": "WP1c_block_bootstrap_v1",
+  "written": "2026-12-20, before any block-bootstrap interval was computed. Point estimates and season bootstrap were known.",
+  "question": "How uncertain are the RMSE differences when neighbouring days are not independent?",
+  "data": "Stored 2000-tree RF predictions, 20 seeds, leave-one-site-season-out (WP1b for B and C, WP2 for B10). No refit.",
+  "method": "Circular moving blocks of calendar days within each site-season; the same days for all inputs and seeds; RMSE per seed, then mean over seeds. 10000 replicates, percentile 95% intervals.",
+  "block_days": {"primary": 14, "sensitivity": [1, 7, 28]},
+  "quantities": ["C-B", "B10-B", "C-B10"],
+  "levels": {
+    "season": "each site-season on its own",
+    "mean_fixed": "equal-site-season mean, seasons fixed",
+    "mean_two_level": "seasons resampled, then blocks within each"
+  },
+  "rules": {
+    "resolved": "95% interval excludes 0 for block lengths 7, 14 and 28, for both references",
+    "claim2": "holds if C-B and B10-B at US-Ne3-2013 are both resolved"
+  },
+  "known_limits": "Training data are fixed, so the intervals omit variability from refitting. VUT and CUT are not independent."
+}

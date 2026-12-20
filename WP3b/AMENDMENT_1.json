@@ -1,0 +1,6 @@
+{
+  "written": "2026-12-20, after the first start stopped with an error while building inputs; no model had been fitted and no score seen",
+  "reason": "For a few large draws the whole footprint leaves the held image window (2 x 2 cells for most site-seasons, one cell for US-Ro1), so renormalising is impossible.",
+  "change": "A scene with more than 10% of the footprint outside the window is treated as missing in all three arms and filled by the existing interpolation. Affected scenes: 0.16% at scene_50, 0% at scene_25, 4.1% at scene_100, 0.23% at fixed25_scene50. Smaller losses are renormalised as before.",
+  "unchanged": "offset draws, arms, folds, seeds, rules, analysis script"
+}

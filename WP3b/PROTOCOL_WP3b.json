@@ -1,0 +1,32 @@
+{
+  "id": "WP3b_scene_position_v1",
+  "written": "2026-12-20, after WP3a (constant shifts) was analysed and before any scene-varying input or score was computed",
+  "question": "WP3a moved the footprint by one constant offset per configuration. Does the footprint-weighting result still depend on position when the offset differs from one 8-day image to the next?",
+  "design": {
+    "offset": "Ground metres, east and north, independent normal per axis. One draw per MODIS tile and 8-day date, so US-Ne1 and US-Ne3 share it on the same date.",
+    "configurations": {
+      "none": "published position (1)",
+      "scene_50": "SD 50 m per axis, 60 draws; primary. The reported MODIS geolocation error is about 50 m, 1 sigma, at nadir",
+      "scene_25": "SD 25 m per axis, 30 draws",
+      "scene_100": "SD 100 m per axis, 30 draws; stands in for larger off-nadir and gridding offsets",
+      "fixed25_scene50": "constant 25 m offset in each of 8 directions plus scene_50 noise, 5 draws each (40)"
+    },
+    "arms": "B, B10, C built as in WP3a, same rule for training and test",
+    "folds": "leave one site-season out, plus the same after deleting US-Ne3-2013",
+    "model": "RF with 2000 trees, seeds 1000-1002, VUT and CUT (WP3a seed SD of the mean difference was about 0.003)",
+    "random_seed": 20261224
+  },
+  "rules": {
+    "random_only": "At scene_50 the sign is stable if mean C-B < 0 in at least 95% of draws for both references; otherwise unstable",
+    "fixed_plus_random": "The WP3a reversal persists if, for the north or north-east 25 m offset, the mean of C-B over its 5 draws is > 0 for both references; otherwise it does not persist",
+    "consequence": {
+      "unstable": "position sensitivity holds under scene-varying error; central claim kept",
+      "stable and persists": "central claim kept but limited to constant offsets (tower coordinates, footprint map, systematic registration)",
+      "stable and does not persist": "central claim weakened: the reversal needs a constant offset without scene noise"
+    },
+    "claims": "WP3a claim1 and claim2 rules are applied unchanged; robust if true for both references in at least 90% of scene_50 draws"
+  },
+  "handling": "Cells outside the held image windows are dropped and weights renormalised, largest loss reported. Days missing in any arm are dropped for all arms and counted.",
+  "check": "Configuration 'none' must reproduce stored inputs within 1e-6 and stored RMSE within 1e-3 for the same seeds",
+  "limits": "The true error distribution is unknown; proportions of draws are not probabilities. Spatial blur of the observations is not modelled."
+}

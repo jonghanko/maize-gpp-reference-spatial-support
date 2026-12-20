@@ -1,55 +1,77 @@
-# Maize GPP reference and spatial support
+# Maize GPP benchmark: footprint weighting and footprint position
 
-Software version 1.0.2 accompanies **Training–Test Representation and Reference-Path Sensitivity in a Satellite-Based Maize Gross Primary Production Benchmark**. The companion data record supplies processed observations, original model objects and analysis results.
+Version 2.0.0. Code for the article **"Footprint-weighting gains in a maize GPP benchmark depend on tens of metres of footprint-to-grid alignment"** by Jonghan Ko (manuscript in preparation). The data record of the same version holds the inputs, stored predictions, scores and tables.
 
-The manuscript submitted to Scientific Reports is titled **Training and evaluation inputs alter performance comparisons in a maize gross primary production benchmark using satellite data**. It cites v1.0.2 for the original replay software, processed inputs, saved models, predictions and results for the main maize benchmark and the separate Mead hindcast. The additional site-season omission, mean squared error sensitivity and NDVI training-range checks are supplied separately with the manuscript as Supplementary Data 2 and Supplementary Code 1. Those files are outside the scope of the v1.0.2 archives.
+Versions 1.0.x belong to an earlier and broader analysis of the same benchmark. They remain available and are not replaced: [software 1.0.2](https://doi.org/10.5281/zenodo.23689895), [data 1.0.2](https://doi.org/10.5281/zenodo.23689996), and in this repository the tag [`v1.0.2`](https://github.com/jonghanko/maize-gpp-reference-spatial-support/tree/v1.0.2) and the branch [`v1`](https://github.com/jonghanko/maize-gpp-reference-spatial-support/tree/v1). If an article cites version 1.0.2, use those. Version 2.0.0 does not need them.
 
-## Citable version and reproducibility pin
+## Set up and check
 
-- Software v1.0.2: [doi:10.5281/zenodo.23689895](https://doi.org/10.5281/zenodo.23689895).
-- Processed data, original model objects and results v1.0.2: [doi:10.5281/zenodo.23689996](https://doi.org/10.5281/zenodo.23689996).
-- [GitHub v1.0.2 release](https://github.com/jonghanko/maize-gpp-reference-spatial-support/releases/tag/v1.0.2), pinned source commit `f89593c17501d18e810d00d5629022d277dec1c5`.
-
-For exact reproduction, use the version-specific records and tagged source. The attached `maize-gpp-code-v1.0.2.zip` remains unchanged: SHA-256 `b1ed403e1c71062e2d442c5ecf4338a75cc9176795573abeb21bd301dcae85ca`. This default-branch metadata update adds the published identifiers; the scientific runtime and original release tag/archive are preserved. Cite the software/data version records together with the original source datasets.
-
-The principal comparison contains 642 site–date observations (489 distinct calendar dates); the separate Mead hindcast contains 437 site–date test observations (291 distinct calendar dates). The 480 later-year training observations reuse principal cases. Archived `n_days` fields count site–date observations within the reported cohort/role, not distinct dates across towers. See `OBSERVATION_COUNT_CLARIFICATION.md`. No schema or numerical values were renamed or recomputed.
-
-## Assemble and reproduce
-
-Use Linux CPython 3.11.13 with the recorded requirements for scientific replay/refit. Install dependencies in a separate environment; the analysis commands do not install software or acquire data. Download the companion data record and retain its directory structure:
+Unpack the code and data archives **into the same place**. Both use the folder `maize-gpp-footprint-position/`. If you cloned the GitHub repository instead, copy the content of that folder from the data archive into the clone. Install `requirements.txt` in a separate Python 3.11 environment, then run:
 
 ```console
-python tools/assemble_runtime.py --data ../maize-gpp-reference-spatial-support-data --out ../maize-gpp-runtime
-python ../maize-gpp-runtime/crossprediction/portable_replay.py --mode validate
-python ../maize-gpp-runtime/crossprediction/portable_replay.py --mode replay --start-method spawn --out ../maize-cross-results
-python ../maize-gpp-runtime/baseline/run_reproduce.py --mode replay --out ../maize-baseline-results
-python ../maize-gpp-runtime/baseline/run_reproduce.py --mode refit --workers 4 --out ../maize-baseline-refit
-python tools/render_publication_figures.py --runtime ../maize-gpp-runtime --out ../maize-publication-figures
+python reproduce.py verify
+python reproduce.py replay --work ../check_replay
+python reproduce.py inputs --work ../check_inputs
+python reproduce.py refit  --work ../check_refit --workers 6
+python reproduce.py shares --work ../check_shares
 ```
 
-Use fresh output directories outside immutable input components. Assembly verifies both full release manifests. Scientific inference validates component manifests, blocks network access and confines input reads. Only load the supplied trusted models after their recorded SHA checks pass. The optional 220 baseline tasks reproduce existing fits; they are not new scientific experiments.
+| Check | What it does |
+|---|---|
+| `verify` | compares every file with the two manifests |
+| `replay` | recalculates all result tables, Tables 1 and 2 and Tables S1 to S9 from the stored predictions and scores, and compares them with the stored tables |
+| `inputs` | rebuilds the NDVI inputs for every footprint position from the MODIS windows and stored shares |
+| `refit` | refits 18 random forests (2,000 trees each) and compares their scores |
+| `shares` | recalculates footprint shares for 14 maps and 65 positions; needs the environment in `requirements-geo.txt` |
 
-## Current and historical artwork
+Each check works on a copy. None uses the network. Load only the files supplied here.
 
-`runtime/publication_figures12/` reproduces the current four main and seven supplementary figures at 7.16in width with all plot text at least 12pt. Panel descriptions are outside the artwork in its current `CAPTIONS_EN.md`. The module includes only its minimal 15 numerical/geometry inputs, source and provider/software/font notices. Display dependency environments are recorded separately from model-execution versions. A single CPU style environment reproduced all 11 plots; numerical values and geometry are the target, not future bitwise graphics identity.
+## Folders
 
-The companion data record's `runtime/publication_artwork12/` contains the 11 current reference PDFs and their SHA map. The original `runtime/figures/` module and earlier data-record reference artwork are retained as historical replay targets, not labelled as the latest publication layout. To reproduce that earlier layout, use `python ../maize-gpp-runtime/figures/run_figures.py --out ../maize-historical-figures`.
+Scripts use relative paths and must be started inside their own folder.
 
-## Scientific boundaries
+| Folder | Content | Article |
+|---|---|---|
+| `WP1b` | refits with site-seasons or years held out, and refits without one site-season | 3.1, Tables 2, S4 |
+| `WP1c` | block-bootstrap intervals | 3.1, Figure 2, Table S3 |
+| `WP1d` | randomly weighted controls and simple averaging rules | 3.1, Tables S5, S6 |
+| `WP2` | 10% cutoff, cell-level inputs and error decomposition | 3.1, Tables 2, S8 |
+| `WP3a` | constant footprint shifts. `run02_ground` is reported in the article; `run01` is the first run, with shifts measured in the sheared MODIS plane | 3.2, 3.3, Figures 3a, 4, Tables S1, S9 |
+| `WP3b` | a new offset for every 8-day image | 3.2, Figure 3b, Table S2 |
+| `WP4a`, `WP4a2` | search for further maize site-seasons and their NDVI differences | 2.5, Table S7 |
+| `paper` | figures and tables of the article | all |
+| `archive`, `WP1a` | inputs from the earlier analysis (data record) | |
 
-The package supports processed-input score replay, 120-model B/C crossprediction, the original 200 principal plus 20 hindcast reproduction tasks, 37 publication CSVs and current figure regeneration. Future platform/library bit identity is not promised. The 2,431-case context is an archived aggregate comparison rather than a completely reconstructed fit pipeline. Native EC partitioning, every satellite/weather acquisition/QA step, all 84 native footprint rasters, new FFP and independent geographic/forecast validation are outside the portable replay. Three original native raster subsets support the spatial illustration. Monthly conditional cores do not establish complete daily flux mass or crop purity. Ro1 crop dates and Ne1 registration remain unresolved. The hindcast uses later-year labels at already represented sites; cross-input comparisons remain post-review exposed-domain diagnostics.
+Input names: `B`, equal weights for all touched cells; `B10`, equal weights with a 10% cutoff; `C`, core weights. `VUT` and `CUT` are two versions of the GPP reference from the same measurements and are not independent.
 
-## Provenance, credit and rights
+## Full refits
 
-Original model bytes, features, targets, dates, splits, metric and aggregation roles remain unchanged. Public logical IDs replace private source locators; historical original protocol SHA values embedded in estimators remain separate from sanitized public hashes. `runtime/PUBLIC_EXPORT_RELATION.json` is the historical v1.0.0 export receipt, not the current version declaration. `PUBLICATION_ALIGNMENT.json` describes this artifact version and publication-artwork additions. Certain archived original-engine/protocol descriptions retain the earlier Rice software lineage; they remain unchanged for source identity. Active release entrypoints and case bindings describe the Maize study. Historical source labels do not add Rice observations or Rice validation to this article.
+The stored runs used a 72-thread Linux machine. Example for the image-specific offsets, from `WP3b`:
 
-Project-owned source is MIT. Project-created data/model/figure artifacts and documentation retain CC BY4.0 scopes; source datasets, software and fonts retain their original rights and attribution. Consult `FILE_LEVEL_LICENSES.json` and `runtime/licenses/`. Provider citations are not replaced by a project DOI. No dependency binaries, cached fonts, author photograph, manuscript Word files, private correspondence or credentials are included. Creator/ORCID, 14 confirmed CRediT roles and the two confirmed grants are in `CITATION.cff`, `CREDIT.md` and `FUNDING.md`.
+```console
+python scene_shares.py ../WP4a ../WP2/run01/scenes.csv shares.csv.gz
+python run_scene.py ../WP1b ../WP2 ../archive/sources shares.csv.gz run_new
+python analyse_scene.py run_new
+```
 
-## Graphical Abstract
+`run_loso.py` first repeats 12 earlier fits and compares them with `WP1a/run01/predictions_rf200.parquet`. That file holds only the rows needed for the check (seed 42).
 
-`graphical_abstract/` contains the matching compact PNG, vector PDF, larger PNG and
-English caption. It is one summary diagram in three renditions, distinct from the
-11 publication figures. The caption scopes the principal random-forest percentage
-and the conditional training contrasts, and distinguishes the two cohorts. The
-module is outside `runtime/`, so it adds no scientific replay input or model change.
-Project-created diagram/caption rights are CC BY4.0; font exceptions remain explicit.
+## Rules and checksums
+
+`PROTOCOL_*.json` and `AMENDMENT_*.json` give the questions, designs and decision rules. They and the main scripts were stored with SHA-256 values before each run. This is the author's own record, not an external preregistration, and the results of earlier analyses of these data were known when the rules were written. Amendments state what was already known. Two scripts (`WP3b/run_scene.py`, `WP4a2/acquire_modis.py`) stopped with an error at the first start, before any score or download existed. They were corrected and stored again, and the table gives the second value.
+
+For this release only file locations in the scripts were changed. `SCRIPT_CHECKSUMS.csv` lists the value stored before the run, the value in this release and the number of edited locations. Scripts without a stored value (checks, descriptions and figures) were written after the results were seen.
+
+## Limits
+
+- The data cover seven site-seasons at three towers in two US regions.
+- The footprint maps are published monthly daytime maps. No new footprints were modelled. The true position error is not known, so shares of draws are not probabilities.
+- Flux processing and full satellite and weather downloads are not repeated here. `WP4a2/acquire_modis.py` downloads MODIS windows and is kept for the record.
+- `WP4a/compute_cell_shares.py` needs the full footprint archive (https://doi.org/10.5281/zenodo.4015350) in `archive/`. `WP4a/screen.py` also needs a site list exported from AmeriFlux, which is not included. Their results are included.
+- Results may differ in the last digits with other library versions.
+
+## Rights and credit
+
+Scripts are under the MIT licence (`LICENSE`). Documentation and project data are under CC BY 4.0. Source data keep their own terms; see `LICENSE-DATA.md` and `DATA_SOURCES.csv` in the data record and cite the original providers. AI coding assistants were used to write and check the code under the author's direction.
+
+This work was supported by Chonnam National University (Grant No. 2026-1417-01) and the Basic Science Research Program through the National Research Foundation of Korea (Grant No. NRF-2021R1A2C2004459). The funders had no role in the study.

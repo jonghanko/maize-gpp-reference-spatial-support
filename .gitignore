@@ -1,6 +1,2 @@
 __pycache__/
-*.py[cod]
-.venv/
-.env
-*.token
-outputs/
+*.pyc

@@ -1,0 +1,22 @@
+{
+  "id": "WP3a_position_v1",
+  "written": "2026-12-20, before any shifted input or score was computed. Window coverage under shifts had been checked.",
+  "question": "Do claims 1 and 2 of the short-report outline survive a footprint-to-grid position error of up to 100 m?",
+  "design": {
+    "shift": "the footprint map is moved in the MODIS grid plane; MODIS cells stay fixed",
+    "configurations": "0 = no shift; common_50 and common_100 = same shift for all towers, 8 directions each; random = 40 draws, each tower (Ne1, Ne3, Ro1) gets its own shift uniform over a 100 m disc, kept for all its years (seed 20261222)",
+    "arms": "B, B10, C built as before; same rule for training and test",
+    "folds": "leave one site-season out, plus the same after deleting US-Ne3-2013",
+    "model": "RF with 2000 trees, seeds 1000-1004, VUT and CUT"
+  },
+  "handling": {
+    "cells_outside_held_windows": "dropped and weights renormalised; their largest share is reported",
+    "days_without_input": "a day missing in any arm is dropped for all three arms of that configuration and counted"
+  },
+  "rules": {
+    "claim1": "mean C-B after deleting US-Ne3-2013 is within +/-0.03 (about 1% of RMSE)",
+    "claim2": "at US-Ne3-2013, C-B <= -0.33 (half the published-position value) and the 10% cutoff gives at least 80% of that gain: (B10-B)/(C-B) >= 0.8",
+    "verdict": "robust if the rule holds for both references in all 8 common_50 shifts and in at least 90% of the common_100 and of the random configurations; otherwise position-sensitive, and the failing shifts are described"
+  },
+  "check": "configuration 0 must reproduce the stored B, B10 and C inputs within 1e-6 and stored RMSE within 1e-3"
+}
